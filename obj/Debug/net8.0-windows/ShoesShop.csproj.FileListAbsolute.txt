@@ -103,3 +103,6 @@ C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Pro
 C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Project\ShoesShop\obj\Debug\net8.0-windows\ShoesShop.csproj.CopyComplete
 C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Project\ShoesShop\obj\Debug\net8.0-windows\LoginWindow.baml
 C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Project\ShoesShop\obj\Debug\net8.0-windows\LoginWindow.g.cs
+C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Project\ShoesShop\obj\Debug\net8.0-windows\ShoesShop.sourcelink.json
+C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Project\ShoesShop\obj\Debug\net8.0-windows\AddNewPtoduct.g.cs
+C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Project\ShoesShop\obj\Debug\net8.0-windows\AddNewPtoduct.baml

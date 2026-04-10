@@ -43,8 +43,8 @@ public partial class Product
     [StringLength(1000)]
     public string? Description { get; set; }
 
-    [Column("image")]
-    public byte[]? Image { get; set; }
+    [Column("image_path")]
+    public string? ImagePath { get; set; }
 
     [ForeignKey("CategoryId")]
     [InverseProperty("Products")]
@@ -81,4 +81,50 @@ public partial class Product
 
     public string HasDiscount => Discount > 0 ? "Visible" : "Collapsed";
     public decimal? FinalPrice => Price * (1 - Discount/100m);
+
+    public string SearchText
+    {
+        get
+        {
+            return string.Format("{0} {1} {2} {3} {4} {5} {6}",
+                Article ?? "",
+                NameProduct,
+                Category?.NameCategory ?? "",
+                Description ?? "",
+                Producer?.NameProducer ?? "",
+                Supplier?.NameSupplier ?? "",
+                Unit?.NameUnit ?? ""
+            ).ToLower();
+        }
+    }
+
+    public System.Windows.Media.ImageSource ImageSource
+    {
+        get
+        {
+            if (!string.IsNullOrEmpty(ImagePath))
+            {
+                string fullPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ImagePath);
+                if (System.IO.File.Exists(fullPath))
+                {
+                    var bitmap = new System.Windows.Media.Imaging.BitmapImage();
+                    bitmap.BeginInit();
+                    bitmap.UriSource = new Uri(fullPath);
+                    bitmap.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+                    bitmap.EndInit();
+                    return bitmap;
+                }
+            }
+
+            try
+            {
+                return new System.Windows.Media.Imaging.BitmapImage(
+                    new Uri("pack://application:,,,/Resources/picture.png"));
+            }
+            catch
+            {
+                return null;
+            }
+        }
+    }
 }
