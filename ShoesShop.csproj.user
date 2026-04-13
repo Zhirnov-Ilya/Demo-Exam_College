@@ -13,6 +13,12 @@
     <Compile Update="AddNewPtoduct.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="OrderEditWindow.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Ordersxaml.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Page Update="LoginWindow.xaml">
@@ -22,6 +28,12 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Update="AddNewPtoduct.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="OrderEditWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Ordersxaml.xaml">
       <SubType>Designer</SubType>
     </Page>
   </ItemGroup>

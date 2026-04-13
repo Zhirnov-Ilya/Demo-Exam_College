@@ -48,6 +48,7 @@ namespace ShoesShop
                     txtRole.FontWeight = FontWeights.Normal;
                     InfoUser.Visibility = Visibility.Visible;
                     txtPanel.Visibility = Visibility.Visible;
+                    btnOrders.Visibility = Visibility.Visible;
                     if (_currentUser.Role.NameRole == "Администратор")
                     {
                         btnAddProduct.Visibility = Visibility.Visible;
@@ -171,6 +172,13 @@ namespace ShoesShop
                       MessageBoxImage.Warning);
                 return;
             }
+        }
+
+        private void btnOrders_Click(object sender, RoutedEventArgs e)
+        {
+            Ordersxaml ordersXaml = new Ordersxaml();
+            ordersXaml.Show();
+            this.Close();
         }
     }
 }

@@ -106,3 +106,7 @@ C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Pro
 C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Project\ShoesShop\obj\Debug\net8.0-windows\ShoesShop.sourcelink.json
 C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Project\ShoesShop\obj\Debug\net8.0-windows\AddNewPtoduct.g.cs
 C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Project\ShoesShop\obj\Debug\net8.0-windows\AddNewPtoduct.baml
+C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Project\ShoesShop\obj\Debug\net8.0-windows\Ordersxaml.g.cs
+C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Project\ShoesShop\obj\Debug\net8.0-windows\Ordersxaml.baml
+C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Project\ShoesShop\obj\Debug\net8.0-windows\OrderEditWindow.g.cs
+C:\Users\Haker18\Desktop\Учёба\Практика Демо-экзамен\Project\ShoesShop\obj\Debug\net8.0-windows\OrderEditWindow.baml

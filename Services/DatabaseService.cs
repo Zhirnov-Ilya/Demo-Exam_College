@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
+
 namespace ShoesShop.Services
 {
     internal class DatabaseService
@@ -36,6 +37,70 @@ namespace ShoesShop.Services
                 .FirstOrDefaultAsync(u => u.Login == login && u.PasswordUser == password);
         }
 
+        public async Task<List<Order>> GetAllOrders()
+        {
+            using var context = new AppDbContext();
+            return await context.Orders
+                .Include(p => p.PickUpPoint)
+                .Include(p => p.Status)
+                .ToListAsync();
+        }
+
+
+        public async Task<Order?> GetOrderById(int id)
+        {
+            using var context = new AppDbContext();
+            return await context.Orders
+                .Include(o => o.Status)
+                .Include(o => o.PickUpPoint)
+                .FirstOrDefaultAsync(o => o.Id == id);
+        }
+
+        public async Task<List<Status>> GetAllStatuses()
+        {
+            using var context = new AppDbContext();
+            return await context.Statuses.ToListAsync();
+        }
+
+        public async Task<List<PickUpPoint>> GetAllPickUpPoints()
+        {
+            using var context = new AppDbContext();
+            return await context.PickUpPoints.ToListAsync();
+        }
+
+        public async Task AddOrder(Order order)
+        {
+            using var context = new AppDbContext();
+            await context.Orders.AddAsync(order);
+            await context.SaveChangesAsync();
+        }
+
+        public async Task UpdateOrder(Order order)
+        {
+            using var context = new AppDbContext();
+            var existing = await context.Orders.FindAsync(order.Id);
+            if (existing != null)
+            {
+                existing.StatusId = order.StatusId;
+                existing.PickUpPointId = order.PickUpPointId;
+                existing.DateDelivery = order.DateDelivery;
+
+                await context.SaveChangesAsync();
+            }
+        }
+
+        public async Task<bool> DeleteOrder(int id)
+        {
+            using var context = new AppDbContext();
+            var order = await context.Orders.FindAsync(id);
+            if (order != null)
+            {
+                context.Orders.Remove(order);
+                await context.SaveChangesAsync();
+                return true;
+            }
+            return false;
+        }
         public async Task<List<Product>> GetAllProducts()
         {
             using var context = new AppDbContext();
